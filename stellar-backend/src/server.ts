@@ -65,3 +65,24 @@ if (isMain) {
 }
 
 export default startServer;
+
+
+
+// === ROTAS DE CÁPSULAS E ABSORÇÃO ===
+
+app.get("/api/v1/capsules", (_req, res) => { res.json([]); });
+
+app.post("/api/v1/capsules", (req, res) => { res.json({ id: Date.now(), ...req.body }); });
+
+app.get("/api/v1/avatarpro/status", (_req, res) => { res.json({ pas: 0.5, level: "Draft" }); });
+
+app.post("/api/v1/avatarpro/absorption-feedback", (req, res) => { 
+
+  const prev = req.body.pas_previous || 0.5;
+
+  const delta = req.body.gesture_feedback === "right" ? 0.03 : -0.04;
+
+  res.json({ pas_new: Math.max(0, Math.min(0.99, prev + delta)), learning_outcome: req.body.gesture_feedback === "right" ? "reinforced" : "corrected" });
+
+});
+
